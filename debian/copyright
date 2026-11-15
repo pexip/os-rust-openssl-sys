@@ -3,21 +3,21 @@ Upstream-Name: openssl-sys
 Upstream-Contact:
  Alex Crichton <alex@alexcrichton.com>
  Steven Fackler <sfackler@gmail.com>
-Source: https://github.com/sfackler/rust-openssl
+Source: https://github.com/rust-openssl/rust-openssl
 
 Files: *
 Copyright:
  2014-2019 Alex Crichton <alex@alexcrichton.com>
  2014-2025 Steven Fackler <sfackler@gmail.com>
-License: MIT
+License: Expat
 
 Files: debian/*
 Copyright:
- 2018-2025 Debian Rust Maintainers <pkg-rust-maintainers@alioth-lists.debian.net>
+ 2018-2026 Debian Rust Maintainers <pkg-rust-maintainers@alioth-lists.debian.net>
  2018 nicoo <nicoo@debian.org>
-License: MIT
+License: Expat
 
-License: MIT
+License: Expat
  Permission is hereby granted, free of charge, to any person obtaining a copy
  of this software and associated documentation files (the "Software"), to deal
  in the Software without restriction, including without limitation the rights

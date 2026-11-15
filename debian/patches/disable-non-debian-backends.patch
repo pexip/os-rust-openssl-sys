@@ -1,0 +1,78 @@
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -38,48 +38,22 @@ repository = "https://github.com/rust-op
+ openssl = "1.0.1"
+ 
+ [features]
+-aws-lc = ["dep:aws-lc-sys"]
+-aws-lc-fips = ["dep:aws-lc-fips-sys"]
+-unstable_boringssl = ["bssl-sys"]
+-vendored = ["openssl-src"]
+ 
+ [lib]
+ name = "openssl_sys"
+ path = "src/lib.rs"
+ 
+-[dependencies.aws-lc-fips-sys]
+-version = "0.14"
+-features = [
+-    "ssl",
+-    "bindgen",
+-]
+-optional = true
+-
+-[dependencies.aws-lc-sys]
+-version = "0.41"
+-features = ["ssl"]
+-optional = true
+-
+-[dependencies.bssl-sys]
+-version = "0.1.0"
+-optional = true
+-
+ [dependencies.libc]
+ version = "0.2"
+ 
+ [build-dependencies.bindgen]
+-version = "0.72.0"
++version = ">= 0.72, < 1.0"
+ features = ["experimental"]
+ optional = true
+ 
+ [build-dependencies.cc]
+ version = "1.0.61"
+ 
+-[build-dependencies.openssl-src]
+-version = "300.2.0"
+-features = ["legacy"]
+-optional = true
+-
+ [build-dependencies.pkg-config]
+ version = "0.3.9"
+ 
+--- a/build/main.rs
++++ b/build/main.rs
+@@ -13,8 +13,6 @@ use std::path::PathBuf;
+ mod cfgs;
+ 
+ mod find_normal;
+-#[cfg(feature = "vendored")]
+-mod find_vendored;
+ mod run_bindgen;
+ 
+ #[derive(PartialEq)]
+@@ -46,14 +44,6 @@ fn env(name: &str) -> Option<OsString> {
+ }
+ 
+ fn find_openssl(target: &str) -> (Vec<PathBuf>, PathBuf) {
+-    #[cfg(feature = "vendored")]
+-    {
+-        // vendor if the feature is present, unless
+-        // OPENSSL_NO_VENDOR exists and isn't `0`
+-        if env("OPENSSL_NO_VENDOR").map_or(true, |s| s == "0") {
+-            return find_vendored::get_openssl(target);
+-        }
+-    }
+     find_normal::get_openssl(target)
+ }
+ 

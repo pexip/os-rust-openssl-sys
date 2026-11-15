@@ -1,3 +1,39 @@
+rust-openssl-sys (0.9.118-1) unstable; urgency=medium
+
+  * Team upload.
+  * Package openssl-sys 0.9.118 from crates.io using debcargo 2.8.4
+
+ -- Simon Quigley <tsimonq2@debian.org>  Sun, 15 Nov 2026 16:36:08 -0600
+
+rust-openssl-sys (0.9.117-1) unstable; urgency=medium
+
+  * Team upload.
+  * Package openssl-sys 0.9.117 from crates.io using debcargo 2.8.4
+
+ -- Simon Quigley <tsimonq2@debian.org>  Mon, 10 Aug 2026 07:55:20 -0500
+
+rust-openssl-sys (0.9.114-1) unstable; urgency=medium
+
+  * Team upload.
+  * Package openssl-sys 0.9.114 from crates.io using debcargo 2.8.2
+
+ -- Peter Michael Green <plugwash@debian.org>  Sat, 25 Apr 2026 13:22:45 +0000
+
+rust-openssl-sys (0.9.109-2) unstable; urgency=medium
+
+  * Team upload.
+  * Package openssl-sys 0.9.109 from crates.io using debcargo 2.7.10
+  * Bump bindgen dependency to v0.72
+
+ -- NoisyCoil <noisycoil@debian.org>  Fri, 05 Sep 2025 20:37:52 +0200
+
+rust-openssl-sys (0.9.109-1) unstable; urgency=medium
+
+  * Team upload.
+  * Package openssl-sys 0.9.109 from crates.io using debcargo 2.7.10
+
+ -- Christopher Hoskin <mans0954@debian.org>  Tue, 26 Aug 2025 19:52:06 +0100
+
 rust-openssl-sys (0.9.107-1) unstable; urgency=medium
 
   * Team upload.
