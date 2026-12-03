@@ -21,7 +21,7 @@ Vcs-Browser: https://salsa.debian.org/rust-team/debcargo-conf/tree/master/src/op
 Homepage: https://github.com/sfackler/rust-openssl
 X-Cargo-Crate: openssl-sys
 Rules-Requires-Root: no
-XS-Pexip-Upstream: http://deb.debian.org/debian/ trixie
+XS-Pexip-Upstream: http://deb.debian.org/debian/ forky
 
 Package: librust-openssl-sys-dev
 Architecture: any
