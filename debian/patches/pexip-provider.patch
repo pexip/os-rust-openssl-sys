@@ -3,7 +3,7 @@ diff --git a/src/handwritten/evp.rs b/src/handwritten/evp.rs
 index 26498487c..3356b3880 100644
 --- a/src/handwritten/evp.rs
 +++ b/src/handwritten/evp.rs
-@@ -7,6 +7,7 @@ cfg_if! {
+@@ -8,6 +8,7 @@ cfg_if! {
              pub fn EVP_MD_get_block_size(md: *const EVP_MD) -> c_int;
              pub fn EVP_MD_get_size(md: *const EVP_MD) -> c_int;
              pub fn EVP_MD_get_type(md: *const EVP_MD) -> c_int;
@@ -15,7 +15,7 @@ diff --git a/src/handwritten/params.rs b/src/handwritten/params.rs
 index 8fae2f218..89648a2bf 100644
 --- a/src/handwritten/params.rs
 +++ b/src/handwritten/params.rs
-@@ -15,6 +15,11 @@ extern "C" {
+@@ -16,6 +16,11 @@ extern "C" {
          buf: *mut c_void,
          bsize: size_t,
      ) -> OSSL_PARAM;
@@ -25,8 +25,8 @@ index 8fae2f218..89648a2bf 100644
 +        bsize: size_t,
 +    ) -> OSSL_PARAM;
  
-     pub fn OSSL_PARAM_locate(p: *mut OSSL_PARAM, key: *const c_char) -> *mut OSSL_PARAM;
-     pub fn OSSL_PARAM_locate_const(
+     pub fn OSSL_PARAM_modified(p: *const OSSL_PARAM) -> c_int;
+ 
 diff --git a/src/handwritten/provider.rs b/src/handwritten/provider.rs
 index 3e18a02be..cd029a538 100644
 --- a/src/handwritten/provider.rs
