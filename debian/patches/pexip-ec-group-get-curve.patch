@@ -1,0 +1,25 @@
+commit e75a6668bae6a610dd6443d8a93ade77fc523789
+Author: Huw Jones <huw@pexip.com>
+Date:   Tue Dec 8 11:54:29 2026 +0000
+
+    sys/ec: add EC_GROUP_get_curve
+
+diff --git a/src/handwritten/ec.rs b/src/handwritten/ec.rs
+index 618e0d6a..23b1195d 100644
+--- a/src/handwritten/ec.rs
++++ b/src/handwritten/ec.rs
+@@ -51,6 +51,14 @@ extern "C" {
+ 
+     pub fn EC_GROUP_get_curve_name(group: *const EC_GROUP) -> c_int;
+ 
++    pub fn EC_GROUP_get_curve(
++        group: *const EC_GROUP,
++        p: *mut BIGNUM,
++        a: *mut BIGNUM,
++        b: *mut BIGNUM,
++        ctx: *mut BN_CTX,
++    ) -> c_int;
++
+     pub fn EC_GROUP_set_asn1_flag(key: *mut EC_GROUP, flag: c_int);
+ 
+     pub fn EC_GROUP_get_asn1_flag(group: *const EC_GROUP) -> c_int;

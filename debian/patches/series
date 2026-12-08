@@ -2,3 +2,4 @@ disable-non-debian-backends.patch
 pexip-provider.patch
 pexip-md.patch
 pexip-cipher-dup.patch
+pexip-ec-group-get-curve.patch
